@@ -71,7 +71,7 @@ test-suite checklistDocTests
   main-is:          DocTestChecklist.hs
   build-depends: base
                , HUnit
-               , doctest >= 0.10 && < 0.25
+               , doctest >= 0.10 && < 0.26
                , parameterized-utils
                , tasty
                , tasty-checklist
