@@ -1,0 +1,20 @@
+release
+  prep =
+    in dir = {TopDir}
+    nix shell pkgs =
+      nixpkgs#ghc
+      nixpkgs#cabal-install
+    exec =
+      sed -i -e "/^version:/s/:[ \t]*.*\$/: ${NEWVERSION}/" tasty-checklist.cabal
+      sed -i -e "/^##.*NEXT/a\\\n\n## ${NEWVERSION} -- $(date +'%Y-%m-%d %a')" CHANGELOG.md
+      cabal sdist
+      echo TODO:
+      echo git add -u
+      echo git commit -m 'Release ${NEWVERSION}'
+      echo git tag -s -m "Version ${NEWVERSION}" v${NEWVERSION}
+      echo git push origin
+      echo git push origin --tags
+      echo cabal upload dist-newstyle/sdist/*.tar.gz
+  post
+    in dir = {TopDir}
+    exec = sed -i -e '/^version:/s/$/.99/' tasty-checklist.cabal
