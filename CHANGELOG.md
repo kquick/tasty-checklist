@@ -1,5 +1,13 @@
 # Revision history for tasty-checklist
 
+
+## Planned for NEXT release
+
+
+## 1.0.11.0 -- 2026-12-19 Sat
+
+  * Allow doctest-0.25 (thanks Mika Tammi).
+
 ## 1.0.10.0 -- 2926-06-22
 
   * Fix to support GHC9.14 (doctests updated for new exception output format).
